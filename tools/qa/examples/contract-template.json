@@ -1,0 +1,27 @@
+{
+  "tier": 2,
+  "series": "example-series",
+  "house_layer": "skills/studio/SKILL.md",
+  "allowed_palette_hex": [
+    "#0E1116",
+    "#E5E7EB",
+    "#10B981",
+    "#D97706"
+  ],
+  "hue_tolerance_deg": 24,
+  "max_hue_drift_pct": 5.0,
+  "max_text_nodes": 12,
+  "anchor_frames": [],
+  "asset_sources": [
+    {
+      "name": "hero-subject",
+      "kind": "illustration",
+      "engine": "nb3"
+    },
+    {
+      "name": "ui-overlay",
+      "kind": "ui",
+      "engine": "hyperframes"
+    }
+  ]
+}
