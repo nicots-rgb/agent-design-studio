@@ -34,6 +34,8 @@ class TestAgentDesignStudioTools(unittest.TestCase):
             d.rectangle([30, 30, 160, 120], fill=(16, 185, 129))
             d.ellipse([220, 60, 340, 180], fill=(217, 119, 6))
             im.save(anchor)
+            second = base / "alternate.png"
+            im.transpose(Image.Transpose.FLIP_LEFT_RIGHT).save(second)
 
             proj = base / "proj_ok"
             (proj / "frames").mkdir(parents=True)
@@ -45,7 +47,7 @@ class TestAgentDesignStudioTools(unittest.TestCase):
                 "allowed_palette_hex": ["#0E1116", "#E5E7EB", "#10B981", "#D97706"],
                 "max_hue_drift_pct": 5.0,
                 "max_text_nodes": 10,
-                "anchor_frames": [str(anchor)],
+                "anchor_frames": [str(anchor), str(second)],
                 "asset_sources": [{"name": "hero", "kind": "illustration", "engine": "nb3"}],
             }), encoding="utf-8")
 
@@ -78,7 +80,7 @@ class TestAgentDesignStudioTools(unittest.TestCase):
             r = subprocess.run([sys.executable, str(HOUSE_LINT), str(proj), "--out", str(out)], capture_output=True, text=True)
             self.assertEqual(r.returncode, 1)
             rep = json.loads((out / "house-lint-report.json").read_text(encoding="utf-8"))
-            self.assertEqual({f["check"] for f in rep["findings"]}, {"media_split", "palette_hue", "text_density"})
+            self.assertEqual({f["check"] for f in rep["findings"]}, {"media_split", "palette_hue", "text_density", "anchors"})
 
     def test_browser_launch_audit_flags_unsafe_puppeteer(self) -> None:
         with tempfile.TemporaryDirectory() as td:

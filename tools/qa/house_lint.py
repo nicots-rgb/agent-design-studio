@@ -7,7 +7,7 @@ Reads `CONTRACT.json` in a project directory (or `--contract <path>`) and runs:
   2. Palette-Hue compliance on rendered PNGs: checks saturated pixels against
      `allowed_palette_hex` (+/- `hue_tolerance_deg`), catching palette drift
      (e.g., invented blue skies, yellow suns, or off-brand hues).
-  3. Text-node density check on HTML/SVG files (or `--text-counts` JSON):
+  3. Text-node density check on HTML/SVG files:
      catches overloaded diagram slides exceeding `max_text_nodes`.
   4. Side-by-side Anchor Board (`anchor-board.png`): composites draft PNGs
      directly beside canonical house `anchor_frames` for instant visual comparison.
@@ -23,7 +23,6 @@ import colorsys
 import json
 import pathlib
 import re
-import subprocess
 import sys
 from html.parser import HTMLParser
 from typing import Any
@@ -77,11 +76,13 @@ def check_contract_fields(contract: dict[str, Any], project_dir: pathlib.Path) -
         findings.append({"level": "FAIL", "check": "contract", "msg": f"Invalid or missing tier: {tier!r} (must be 1, 2, or 3)"})
 
     hl = contract.get("house_layer")
-    if hl:
+    if not hl:
+        findings.append({"level": "INCOMPLETE", "check": "house_layer", "msg": "Specify the series house layer"})
+    else:
         hl_path = pathlib.Path(hl)
         if not hl_path.is_absolute():
             hl_path = (project_dir / hl_path).resolve()
-        if not hl_path.exists():
+        if not hl_path.is_file():
             findings.append({"level": "FAIL", "check": "house_layer", "msg": f"Declared house_layer does not exist: {hl_path}"})
 
     for item in contract.get("asset_sources", []):
@@ -241,17 +242,20 @@ def main() -> int:
     ap.add_argument("project_dir", help="Project folder containing CONTRACT.json")
     ap.add_argument("--contract", help="Optional explicit path to CONTRACT.json")
     ap.add_argument("--frames", help="Folder of rendered draft PNGs to check")
-    ap.add_argument("--png", nargs="*", default=[], help="Explicit PNG files to check")
-    ap.add_argument("--html", nargs="*", default=[], help="Explicit HTML/SVG files for text-density check")
-    ap.add_argument("--out", required=True, help="Output folder for report.json and anchor-board.png (required, no default)")
+    ap.add_argument("--png", nargs="+", default=[], help="Explicit PNG files to check")
+    ap.add_argument("--html", nargs="+", default=[], help="Explicit HTML/SVG files for text-density check")
+    ap.add_argument("--out", required=True, help="Output folder for house-lint-report.json and anchor-board.png (required, no default)")
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--contract-only", action="store_true", help="Check metadata before drafts exist")
+    mode.add_argument("--first-episode", action="store_true", help="Allow an unanchored first draft, still marked INCOMPLETE")
     args = ap.parse_args()
-    ensure_pil()
+    if args.contract_only and (args.frames or args.png or args.html):
+        ap.error("--contract-only cannot be combined with visual inputs")
+    if not args.contract_only:
+        ensure_pil()
 
     proj = pathlib.Path(args.project_dir).resolve()
     out_dir = pathlib.Path(args.out).resolve()
-    if proj in out_dir.parents or out_dir == proj:
-        # Allowed inside a dedicated subfolder, refuse overwriting project root directly
-        pass
     out_dir.mkdir(parents=True, exist_ok=True)
 
     contract_path = pathlib.Path(args.contract).resolve() if args.contract else (proj / "CONTRACT.json")
@@ -262,12 +266,17 @@ def main() -> int:
     contract = json.loads(contract_path.read_text(encoding="utf-8-sig"))
     findings = check_contract_fields(contract, proj)
 
+    def incomplete(check: str, msg: str) -> None:
+        findings.append({"level": "INCOMPLETE", "check": check, "msg": msg})
+
     pngs: list[pathlib.Path] = [pathlib.Path(p).resolve() for p in args.png]
     if args.frames:
         fdir = pathlib.Path(args.frames).resolve()
-        if fdir.is_dir():
-            pngs.extend(sorted(fdir.glob("*.png")))
-    elif not pngs:
+        frames = sorted(fdir.glob("*.png")) if fdir.is_dir() else []
+        if not frames:
+            incomplete("frames", f"No draft PNGs found in {fdir}")
+        pngs.extend(frames)
+    elif not pngs and not args.contract_only:
         for sub in ("frames", "stills", "renders"):
             d = proj / sub
             if d.is_dir():
@@ -276,15 +285,28 @@ def main() -> int:
                     break
 
     allowed_hex = contract.get("allowed_palette_hex", [])
+    if not allowed_hex:
+        incomplete("palette", "Set allowed_palette_hex for hue checks")
+    if not pngs and not args.contract_only:
+        incomplete("frames", "Supply rendered PNGs via --frames or --png")
     hue_tol = float(contract.get("hue_tolerance_deg", 22.0))
     min_sat = float(contract.get("min_saturation", 0.22))
     min_val = float(contract.get("min_value", 0.18))
     max_drift = float(contract.get("max_hue_drift_pct", 5.0))
 
     palette_results: list[dict[str, Any]] = []
-    if allowed_hex and pngs:
-        for p in pngs:
-            res = check_palette_on_png(p, allowed_hex, hue_tol, min_sat, min_val, max_drift)
+    drafts = []
+    for p in dict.fromkeys(pngs):
+        if not p.is_file():
+            incomplete("frames", f"Missing draft: {p}")
+            continue
+        if allowed_hex:
+            try:
+                res = check_palette_on_png(p, allowed_hex, hue_tol, min_sat, min_val, max_drift)
+            except OSError as exc:
+                incomplete("frames", f"Unreadable draft {p}: {exc}")
+                continue
+            drafts.append(p)
             palette_results.append(res)
             if res["status"] == "FAIL":
                 findings.append({
@@ -295,12 +317,14 @@ def main() -> int:
 
     max_text_nodes = int(contract.get("max_text_nodes", 12))
     html_files = [pathlib.Path(h).resolve() for h in args.html]
-    if not html_files:
+    if not html_files and not args.contract_only:
         for cand in sorted(proj.glob("*.html")):
             html_files.append(cand)
     density_results: list[dict[str, Any]] = []
     for hf in html_files:
-        if hf.is_file():
+        if not hf.is_file():
+            incomplete("text_density", f"Missing document: {hf}")
+        else:
             dres = check_html_density(hf, max_text_nodes)
             density_results.append(dres)
             if dres["status"] == "FAIL":
@@ -311,16 +335,38 @@ def main() -> int:
                 })
 
     anchors = []
-    for a in contract.get("anchor_frames", []):
+    for a in ([] if args.contract_only else contract.get("anchor_frames", [])):
         apth = pathlib.Path(a)
         if not apth.is_absolute():
             apth = (proj / apth).resolve()
-        anchors.append(apth)
-    board_path = build_anchor_board(anchors, pngs, out_dir / "anchor-board.png")
+        if not apth.is_file():
+            incomplete("anchors", f"Missing anchor: {apth}")
+        elif apth in drafts:
+            incomplete("anchors", f"Draft cannot serve as its own anchor: {apth}")
+        elif apth not in anchors:
+            anchors.append(apth)
+    board_path = None
+    debut = args.first_episode and not contract.get("anchor_frames")
+    if not args.contract_only:
+        if len(anchors) < 2 and not debut:
+            incomplete("anchors", "Set two distinct approved anchor_frames in the project contract")
+        if anchors and drafts:
+            try:
+                board_path = build_anchor_board(anchors, drafts, out_dir / "anchor-board.png")
+            except OSError as exc:
+                incomplete("anchor_board", f"Could not build comparison: {exc}")
 
     failed = any(f["level"] == "FAIL" for f in findings)
+    missing = any(f["level"] == "INCOMPLETE" for f in findings)
+    if debut:
+        incomplete("anchors", "First episode has no approved anchors yet. Review the draft manually.")
+    status = "CONTRACT_ONLY" if args.contract_only else "PASS"
+    if missing or debut:
+        status = "INCOMPLETE"
+    if failed:
+        status = "FAIL"
     report = {
-        "status": "FAIL" if failed else "PASS",
+        "status": status,
         "project": str(proj),
         "contract": str(contract_path),
         "tier": contract.get("tier"),
@@ -331,12 +377,12 @@ def main() -> int:
     }
     (out_dir / "house-lint-report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
 
-    print(f"house_lint: {report['status']} (tier={report['tier']}, pngs={len(pngs)}, html={len(density_results)}, findings={len(findings)})")
+    print(f"house_lint: {report['status']} (tier={report['tier']}, pngs={len(palette_results)}, html={len(density_results)}, findings={len(findings)})")
     for f in findings:
         print(f"  [{f['level']}] {f['check']}: {f['msg']}")
     if board_path:
         print(f"  anchor board: {board_path}")
-    return 1 if failed else 0
+    return 1 if failed else (2 if missing else 0)
 
 
 if __name__ == "__main__":

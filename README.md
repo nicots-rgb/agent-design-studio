@@ -51,6 +51,19 @@ This repo captures the process gates and executable scripts that fixed both prob
 
 External engines orchestrated by the skills (HyperFrames, Three.js, Paper Shaders, GSAP, Blender, FFmpeg) are listed in [`DEPENDENCIES.md`](DEPENDENCIES.md).
 
+## Checking a series
+
+Copy [the template](tools/qa/examples/contract-template.json) to `project/CONTRACT.json`. Set `house_layer` to your style guide and `anchor_frames` to two distinct approved frames. Paths in the contract resolve from the project directory. Run these commands from the repository root.
+
+```bash
+python tools/qa/house_lint.py project --contract-only --out reports/plan
+python tools/qa/house_lint.py project --frames project/frames --out reports/draft
+```
+
+The first command checks the declarations and reports `CONTRACT_ONLY`. The second checks PNG hues, counts visible text in supplied or discovered HTML and builds a comparison board for human review. It checks the asset sources you declare. You still need to verify their provenance.
+
+Read `house-lint-report.json` for the current result. Missing evidence, including a single anchor, gives `INCOMPLETE` (exit 2). A rule violation gives `FAIL` (exit 1). For a first episode with no approved anchors, add `--first-episode`. If only the anchors are missing, the draft stays `INCOMPLETE` with exit 0 so you can review it manually.
+
 ## Running Offline Tests
 
 ```bash

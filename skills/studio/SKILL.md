@@ -40,7 +40,7 @@ Check machine capabilities first: run 2D, `gen_plate.py`, WebGL/three.js, HyperF
 
 ## 2. House Layers & Compaction-Proof Series Rule
 
-Read the project's house layer before building. For ongoing series: **1 deliverable = 1 fresh lead session** and verify `CONTRACT.json` with `house_lint.py` before storyboard and before final render so visual rules never decay across context compactions.
+Read the project's house layer before building. For ongoing series: **1 deliverable = 1 fresh lead session** and verify `CONTRACT.json` with `house_lint.py --contract-only` before storyboarding and the full check before final render. Both require `--out <report_dir>`. See `modes/qa-and-composition.md`.
 
 | Use | House layer pattern |
 |---|---|

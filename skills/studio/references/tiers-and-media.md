@@ -65,5 +65,5 @@ Long multi-deliverable sessions inevitably lose prose house-layer rules across c
 1. **1 deliverable = 1 fresh lead session** for ongoing video/campaign series. Never run a single lead conversation across multiple weeks of episodes.
 2. **Executable `CONTRACT.json` in every series folder** (< 30 lines): binds `tier`, `house_layer`, `allowed_palette_hex`, `max_hue_drift_pct`, `max_text_nodes`, `anchor_frames` (2 canonical approved frames), and `asset_sources`.
 3. **Run `house_lint.py` before storyboard approval and before final render:**
-   `python tools/qa/house_lint.py <project_dir> --out <report_dir>`
-   It mechanically verifies palette-hue compliance, text-node density, asset-source integrity, and generates `anchor-board.png` placing every draft frame directly beside the canonical house anchor frames.
+   `python tools/qa/house_lint.py <project_dir> --frames <draft_dir> --out <report_dir>`
+   It checks PNG hues, visible text where HTML is available and declared asset sources. Review up to four drafts beside two approved frames in `anchor-board.png`.

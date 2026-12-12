@@ -24,7 +24,8 @@ Load for **every** deliverable - still, silent loop, or full video. Brand-neutra
 - **Taste & comprehension gates** (`tiers-and-media.md` §4): **100% Object Sheet**, **Words-Off Test**, **Adversarial Critic Pass** (Tier 2-3 before v1 review), and **Fresh-Eyes Viewer Pass** (shipped videos). Mechanical checks passing NEVER proves a piece is distinct or good.
 
 ### Tool Commands
-- **Compaction-proof house contract:** `python tools/qa/house_lint.py <project_dir> --out <report_dir>`
+- **Compaction-proof house contract:** `python tools/qa/house_lint.py <project_dir> --frames <draft_dir> --out <report_dir>`
+  Use `--contract-only` in place of `--frames <draft_dir>` before drafts exist. Supply two approved anchor files for visual review. A first episode without anchors can use `--first-episode` for manual review. Check the [result codes](../../../README.md#checking-a-series) and require `PASS` for a complete check.
 - **Loop seam & 1-frame pop check:** `python tools/qa/loop_check.py <file.mp4>` (and `--png <frame0.png> <frameT.png>`)
 - **Frame-by-frame motion strip:** `python tools/qa/strip.py <file.mp4> --from <t0> --to <t1> --crop x,y,w,h`
 - **Pacing (dead gaps & flashes):** `python tools/qa/pacing_check.py <file.mp4> [--loop] [--max-gap 2] [--min-change 0.001]`
