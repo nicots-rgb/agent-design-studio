@@ -13,9 +13,9 @@ One entry point for visual work: stills, graphics, short loops, motion graphics,
 
 Read [`references/tiers-and-media.md`](references/tiers-and-media.md) and state the **Tier** + **Media Split** in 2 lines before building. **Anything new without a named tier defaults to Tier 2 (Signature).**
 
-- **Tier 1 - Calibrated Floor:** Existing calibrated series (partnership banners, inline blog tables/charts, routine series graphics) or explicitly "quick/simple" asks. Use the house kit/`CONTRACT.json`; no crude SVG polygons.
-- **Tier 2 - Signature / Elevated (Default for anything new):** Subject-specific concept + explicit Media Split + Reference Anchor / Toolkit Pull (`look_draw.py`, GPU shaders, or craft recipes) + Pre-Build Gate (**2-3 rough direction frames + 100% Object Sheet + Words-Off test for explainers + 1 Adversarial Critic pass**).
-- **Tier 3 - Showpiece / Flagship:** Launch hero loops, 3D/WebGL experiences, flagship films, or "go all out / stand out". Runs **Divergent Concept Competition** (seeded facet x craft draw -> 4-6 isolated writers -> blind judge -> 3-4 live rough prototypes side-by-side) and lifts quiet-restraint limits.
+- **Tier 1.** For calibrated or quick tasks, use the known system directly.
+- **Tier 2.** For new work by default, develop a subject idea and select the medium deliberately.
+- **Tier 3.** For ambitious work, apply the shared tier guide §3. Scope interpretation separately from finish, compare open alternatives in the actual medium and keep approval specific to the decision.
 
 **Media Split Rule (Never Code Illustrated Scenes in SVG):**
 - Illustrated/photoreal/non-rigged character plates & surgical edits -> **`gen_plate.py` (`gemini-nano-banana-3` default, or `gpt-image-2.6-sunburst`)** with official brand/character refs -> composite sharp logos & typography in code.
@@ -74,7 +74,7 @@ Read the project's house layer before building. For ongoing series: **1 delivera
 
 ## 4. Module & Reference Index
 
-- `references/tiers-and-media.md` - **Read first:** shared 3-tier craft protocol, Media Split, Tier 3 Concept Competition, Adversarial Critic, and `CONTRACT.json` anti-drift rule.
+- `references/tiers-and-media.md` covers craft level, scope of exploration, media choices, review and series consistency.
 - `references/drawing-and-rigging.md` - Code-drawing craft standard (curves, silhouette, 3-value shading), SVG character rigging, and worked `plan.md` exemplar.
 - `modes/stills.md` - Stills, banners, covers, hybrid plates, charts/tables, and silent loops.
 - `modes/video.md` - Motion video, `look_draw.py`, Words-Off + Object Sheet gates, craft summary.

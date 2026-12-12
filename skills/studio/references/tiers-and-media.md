@@ -10,9 +10,9 @@ Pick the tier at the top of every brief and state it in one line. **Default rule
 
 | Tier | When to Use | Restraint vs. Ambition | Mandatory Gates (Cannot Skip) |
 |---|---|---|---|
-| **Tier 1 - Calibrated Floor** | Existing calibrated series (partnership banners, inline blog charts/tables, routine series graphics), plain utility UI, or requests explicitly marked **"quick / simple"**. | Fast, clean, unmistakable brand fit. Safe quiet defaults (`one quiet effect`) apply **only here**. | 1. Load house kit / `CONTRACT.json` (no look draw).<br>2. **Zero crude SVG polygon art** (use `gen_plate.py` with refs for illustrated/photo/character plates, or `drawing-and-rigging.md` curves + 3-value shading).<br>3. One deliberate focal hook + fast draft/series gate (`house_lint.py` / `slop_check.cjs`). |
-| **Tier 2 - Signature / Elevated** *(Default for anything new)* | New banners/loops, explainers, concept videos, interactive visualizations/UIs, serious product or feature pages. | Actively swings past generic stock layouts on Pass 1. Coordinates 1-2 real techniques/shaders/recipes around a subject-specific visual mechanism. | 1. **Concept + Media Split** written before layout (Section 2 below).<br>2. **Reference Anchor + Toolkit Pull:** name 1 real reference or drawn look (`look_draw.py`) AND pull at least 1-2 real recipes/shaders/techniques.<br>3. **Pre-Build Gate:** show **2-3 rough direction frames** + **100% Object Sheet** (every custom object at full size) + **Words-Off Test** (explainers) + **1 Adversarial Critic pass** (Section 4) before full build. |
-| **Tier 3 - Showpiece / Flagship** | Portfolios, launch hero loops, 3D/Blender/WebGL experiences, flagship films, or whenever the brief asks to **"go all out / stand out"**. | **Lifts all "one quiet effect" caps.** Many coordinated mechanisms (shaders, 3D, camera, lighting, scroll/pointer physics, hybrid plates, sound) serve **one** unmistakable subject-specific idea. | 1. **Divergent Concept Competition** (Section 3 & `skills/web-design/references/showpiece.md`): seeded facet x craft/medium draw -> 4-6 isolated concept writers -> 1 blind judge -> **3-4 live rough prototypes / motion studies shown side-by-side**.<br>2. **Adversarial Critic + Fresh-Eyes Pass** on filmed motion (`strip.py` / screen recordings), never static contact sheets alone. |
+| **Tier 1 — Utility** | Known system, quick request, routine series | Go directly to implementation. | House and functional checks. No mandatory draw. |
+| **Tier 2 — Signature** | New work by default | Explore the open decision using the subject and the right medium. | Compare alternatives when needed. Apply §4. |
+| **Tier 3 — Showpiece** | Portfolio, launch or flagship | Ambitious craft even if the concept is settled. | Explore open questions via §3. Check later material in the real medium and apply §4. |
 
 ---
 
@@ -31,15 +31,17 @@ Before sketching layout, list every visual element in the piece and assign its e
 
 ---
 
-## Section 3 - Tier 3 Divergent Concept Competition (Stills, Video, 3D & Web)
+## Section 3 — Directing open work across media
 
-A look draw gives a **style card** (palette, type, texture), never a **concept**. For any Tier 3 showpiece - web page, flagship loop, hero 3D scene, or signature film - run this competition before building the full deliverable:
+**Decide what is open independently of craft tier.** A prescribed high-production shot can have a settled concept. A small experiment can question the whole interaction. For a fixed task, execute it directly with the appropriate house, medium and QA checks. If one element is open, explore that element. Reserve a competition for a genuine choice of directions.
 
-1. **Content & constraints pack first:** approved facts, real assets, brand tokens, never-list. Nothing starts without it.
-2. **Seeded facet x craft/medium draw:** list 6+ true facets of the subject and 6+ distinct physical/technical craft mechanisms (e.g., halftone proof press, optical prism, architectural blueprint, mechanical split-flap, glass refraction, live oscilloscope). Pair them with a seeded shuffle so concepts start far apart.
-3. **4-6 isolated concept writers:** each agent sees only the brief + its one pair and writes a 350-450 word pitch passing the **Swap Test**: *cover the logo and names - could this belong to a competitor unchanged? If yes, reject and rethink.*
-4. **1 blind judge:** scores every pitch on *stop-and-look impact*, *belongs only to this subject*, *clarity of message/work*, and *buildability*, selecting 3-4 spread-apart finalists with 1 concrete risk and 1 builder instruction each.
-5. **3-4 live rough prototypes shown side by side:** real browser pages (with `?motion=1` for review), real 3-5 s motion studies, or real 100% keyframe stills - never text descriptions. Only the picked direction goes to full production. Full web procedure: `skills/web-design/references/showpiece.md`.
+1. Give builders verified facts, actual material, audience, desired outcome, constraints and explicit approvals. Separate what people need to find from a proposed order, widget or metaphor. Leave every unsettled design decision available. For an open flagship, use independent builders with a clean brief where available. Protect at least one interpretation from other pitches, recipe names, earlier treatments and example aesthetics until it has an idea. A second can start from reference study or a material experiment. Let them disagree about what matters.
+2. When stuck, draw a perspective, operation, scale or constraint from plausible options. You can reverse an assumption or change whose experience leads. Discard unproductive draws. If the look itself is open, the existing seeded look draw is useful. Keep the seed and pick with the brief, use a distinct recorded exploration slug for another draw and keep playback deterministic. A short list of predefined effects can silently preselect every answer.
+3. Inspect reference sequences through their endings. Identify the job each choice did and how it could change here. Pull specific craft examples and recipes once the problem is clear. One approach may start with the material itself. Explain any fixed brand or content constraints to every builder.
+4. Show genuinely different playable studies together. Test the most difficult moment, its lead-in and a later payoff. For stills compare at actual reading size. For edits compare the cut with sound and for motion examine the change in meaning over time. If the underlying encounter repeats, count it as one direction and reopen the decision that was common to all.
+5. Have a fresh critic describe what they noticed, understood, could do and would remember before hearing the pitch. Compare the set for repetition afterward. Keep craft faults, task success and taste separate. Let the person commissioning the work choose. An earlier winner is evidence scoped to that decision.
+
+**Feedback record.** Attach the observation to its artifact and context. Capture the stated reason, any inference marked as such, the exact scope of approval and what remains open. Pass only explicit constraints as requirements to the next builder. A compliment alone never locks a component. A rejected implementation alone never bans its category.
 
 ---
 
@@ -48,7 +50,7 @@ A look draw gives a **style card** (palette, type, texture), never a **concept**
 Mechanical checkers (`house_lint.py`, `slop_check.cjs`, `pacing_check.py`, `flicker_check.py`) catch broken layout, drift, and determinism bugs. They **cannot** judge taste or explanation. Run these three human-level gates before showing Pass 1:
 
 1. **100% Object Sheet Gate (Tier 1 custom props, all Tier 2-3 pieces):** render every newly created or generated object/character alone at 100% scale on a neutral sheet before placing it in a full scene or film. If any object looks like clip art, a raw polygon, or weaker than official brand assets, regenerate (`nb3`/`sunburst`) or redraw (`drawing-and-rigging.md`) before proceeding.
-2. **Words-Off Test (all explainers, storyboards, and hero compositions):** temporarily hide all text labels on the key frames. Can a stranger still tell what the visual mechanism is doing? If removing text turns the frame into meaningless boxes or arrows, redesign the picture - never patch confusion by adding more labels.
+2. **Comprehension in the medium.** Hide labels when testing explanatory pictures. Keep words for typography and test reading order. Listen to the cut for footage. Skip object sheets where no custom objects are made.
 3. **Adversarial Critic Pass (Tier 2 & Tier 3 before review of v1):** hand an isolated agent (zero build history, zero code) only the 1-line brief, the full-size stills/motion strip (plus canonical house anchors if a series), and ask it to ruthlessly attack four things:
    - **Differentiation:** does this look like out-of-the-box AI output or a generic template? Name the exact tell.
    - **Craft floor:** is any single prop, icon, portrait, or transition below finished studio quality?

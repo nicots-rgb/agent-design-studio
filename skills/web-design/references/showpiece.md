@@ -4,32 +4,23 @@ Canonical **Tier 3 (Showpiece)** protocol (paired with `skills/studio/references
 
 ---
 
-## 1. What a Showpiece Is
+## 1. What holds a showpiece together
 
-One made thing - an object, a process, or a world - built from the subject's own material, with one idea carried through the load, the first screen, the idle state, the pointer, the scroll, the work, every later section, and optional sound. Many coordinated mechanisms serve that one idea. All Tier 1 "one quiet effect" limits are lifted.
+A visitor should discover something particular about this subject and still be able to do the job they came for. Coherence can come from writing, pace, atmosphere, navigation, a material, a world or something nobody has catalogued yet. A long pause, a familiar button and an extravagant scene can all be good decisions. No compulsory skeleton or motion quota.
 
-A look card from a style draw gives a **style**, never a **concept**. The measure for every draft: *would a stranger who lands on it stop, watch, and want to touch it? Does the thing on screen belong to this subject and nobody else? Can the work still be read?* "Passes the checks" and "does not look machine-made" are the floor, never the verdict.
+## 2. From the brief to alternatives
 
----
+Use the shared direction process in the studio tiers guide §3. For an open portfolio or launch, use the following checks.
 
-## 2. The Competition Steps (Before Any Full Site Build)
-
-The director does not pick the concept from habit, for the same reason the director does not pick the look:
-
-1. **Content pack and rules first.** Approved words, real numbers, real work images, and the never-list live in files before any writer starts.
-2. **Seeded facet x craft draw.** List 6+ true facets of the subject (what is true of this person or product and few others) and 6+ distinct physical/technical craft processes (halftone proof press, optical prism, architectural blueprint, mechanical split-flap, glass refraction, live oscilloscope). A seeded shuffle pairs them, one pair per writer, so concepts start far apart.
-3. **Six isolated concept writers.** Each subagent sees only the writer brief and its single pair, writing a 450-word pitch to a fixed outline: name & idea, the made thing in the first screen, what it says about the subject, how the idea carries through each section, how the work stays readable, the look, the build & hardest part, and failure risks. Core test: *would this fit another person or company unchanged?*
-4. **One blind judge.** An isolated agent scores all 6 pitches on *stop and look*, *uniquely theirs*, *conveys the work*, and *finishable in one session*, selecting 4 spread-apart finalists with 1 concrete risk and 1 builder instruction each.
-5. **Four isolated builders.** Each builds a live prototype showing the load, first screen, idle, pointer/touch response, first scroll beat, and real content. Each films its own page with GPU rendering and inspects stills across 3 rounds before handing back.
-6. **One director pass per demo.** Open every builder's stills as a stranger, send 1 concise fix list per demo (never spiral past 2 unattended passes).
-7. **Show all four side by side.** Present one combined 4-up video, individual clips, and live links carrying `?motion=1` (for browser panes that default to reduced motion). Sameness and strength both show only side by side.
-
----
+- Give independent builders the content, rights, audience and explicit decisions. Leave structure, first action, scale and artistic premise open wherever the brief allows. Separate an approved information requirement from a suggested arrangement. Let a native approach form before looking up effects. Use the library to solve a particular craft problem.
+- Build a real route from arrival through a substantial piece of evidence to a later beat. Test entry halfway down, going back, moving quickly, touch, keyboard and reduced motion. A prototype can sample content if the brief allows it. Real controls must work.
+- Inspect the opening, a transition, middle and ending at desktop and phone widths. Record a representative sequence per direction when motion matters. Compare what the visitor actually experiences at the same point across drafts. If only the surface changes, reopen the shared assumption.
+- Present the working routes side by side with direct links and a concrete tradeoff for each. Note the user's stated reason, scope and open questions in the feedback record. Keep earlier rounds intact.
 
 ## 3. From the Picked Demo to the Full Site
 
-- **Preserve what won:** Copy the picked demo into a new folder and keep its approved first screen untouched (compare frames against the original demo recording).
-- **Carry the idea into every section:** A section that drops back to plain text on the demo's background has broken the spell. Name each section's manifestation of the idea - including a strong closing moment - in `BUILD-BRIEF.md`.
+- **Scope approval.** Keep previous work intact. Preserve the choices explicitly approved in this branch. Record the reason for each response and what remains open.
+- **Review beyond the opening.** Give each part a purpose. A quiet reading passage can be a deliberate choice.
 - **Two clarity rules learned on real builds:**
   - **A picture that carries information comes to rest clear.** A shader/halftone/ASCII treatment is how the picture arrives or answers the pointer; leaving real portfolio images permanently obscured trades clarity for style.
   - **Anything that opens says so.** A card that opens a case study or link needs a visible control, never just an underline on hover.

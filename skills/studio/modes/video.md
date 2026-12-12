@@ -15,11 +15,11 @@ Load alongside `modes/qa-and-composition.md`, `references/tiers-and-media.md`, a
 2. **Look & Concept Selection.**
    - **Existing series:** follow the house layer directly (no look draw); bind `CONTRACT.json` with 2 canonical anchor frames and run `house_lint.py` at storyboard and render stages.
    - **New Tier 2 piece:** run `tools/look/look_draw.py` (§2 below) OR anchor to a concrete best-in-class visual reference + pull 1-2 recipes/shaders.
-   - **New Tier 3 showpiece:** run Divergent Concept Competition (`tiers-and-media.md` §3) before writing a full storyboard.
+   - **Tier 3.** Use the shared guide §3 to explore open questions before committing to a storyboard.
 
 3. **Plan Beats & Clear Pre-Build Visual Gates (Before Any Animation Code).**
    Write a 1-page `plan.md` (specificity bar: `references/drawing-and-rigging.md` §3) and clear these mandatory gates for any video > ~20 s:
-   - **Mechanism & Words-Off Gate:** state (a) the exact visual cause-and-effect that explains the hardest idea, (b) the 2-3 bespoke visuals created for this topic alone, and (c) no single diagram holds >= 20 s. On storyboard key frames, **hide all text labels (Words-Off Test)**: if the pictures cannot carry the story without dense text, redesign the pictures - never patch confusion by adding more labels.
+   - **Comprehension.** Use the medium-specific check in §4. Examine cause and effect without labels in explanatory pictures, keep words for type and hear the cut for footage.
    - **100% Object Sheet Gate:** render every new generated (`nb3`/`sunburst`) or drawn (`drawing-and-rigging.md`) object/character solo at 100% scale on one sheet and inspect before building scenes.
    - **Pre-build fresh-eyes + `house_lint.py` pass:** a zero-history reviewer inspects the storyboard muted; for series, run `house_lint.py` to check palette hues, text density, and anchor-board alignment before writing motion code.
 

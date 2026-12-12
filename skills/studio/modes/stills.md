@@ -9,7 +9,7 @@ Load alongside `modes/qa-and-composition.md`, `references/tiers-and-media.md`, a
 1. **Step 0 - Declare Tier + Media Split (`references/tiers-and-media.md`).**
    - **Tier 1 (Calibrated Series / Quick):** existing series (partnership banner, release cover, inline chart/table) -> keep the series kit, **no look draw**.
    - **Tier 2 (Signature - default for anything new):** write the 1-line visual concept + Media Split first, anchor to a real reference or `look_draw.py`, pull 1-2 real techniques/shaders (`paper-shaders`, `three.js`, or crafted vector), and show **2-3 rough direction frames side by side** before polishing.
-   - **Tier 3 (Showpiece):** flagship hero loop or launch visual -> run Divergent Concept Competition (`tiers-and-media.md` §3) and show 3-4 live rough prototypes side by side.
+   - **Tier 3.** Use the shared guide §3 to explore open questions. Compare the studies at delivery size.
 
 2. **Route Each Layer to the Right Engine (Never Code Illustrated Scenes in SVG).**
    - **Illustrated, photoreal, moody, or non-rigged character plates:** generate with `tools/image/gen_plate.py` (`gemini-nano-banana-3` default for multi-ref fidelity + surgical edits; `gpt-image-2.6-sunburst` for art-directed illustration/lighting):

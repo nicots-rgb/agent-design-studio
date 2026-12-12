@@ -10,8 +10,10 @@ This repo captures the process gates and executable scripts that fixed both prob
 
 1. **Step 0 Craft Tiering (shared across `studio` and `web-design`):**
    - **Tier 1 (Calibrated Floor):** Existing series kits and plain utility pages. Quiet restraint rules apply *only* here.
-   - **Tier 2 (Signature, automatic default for anything new):** Forces a subject-specific visual concept, explicit Media Split, reference anchor or novelty-weighted look draw (`look_draw.py`), 100% Object Sheet, Words-Off test, and an isolated Adversarial Critic pass before v1 review.
-   - **Tier 3 (Showpiece / Flagship):** Lifts all one-effect limits and runs a **Divergent Concept Competition** (seeded facet x craft draw -> 6 isolated writers -> 1 blind judge -> 4 live filmed prototypes shown side by side).
+   - **Tier 2 (Signature, default for new work)** develops a subject-specific idea, chooses the right medium and applies relevant checks to the result.
+   - **Tier 3 (Showpiece / Flagship)** calls for ambitious craft. If direction is open, compare independent interpretations through the middle and ending. Preserve the specific decisions that have been approved.
+
+   **Choosing the scope of exploration** is separate from tier. A finished campaign might need only one interaction repaired. A small exploratory prototype might question the entire route. Try the [shared guide](skills/studio/references/tiers-and-media.md) and [web examples](skills/web-design/references/showpiece.md) for ways to brief alternatives without giving them all the same shape.
 2. **Explicit Media Split:** Illustrated, photoreal, or non-rigged character plates route to `tools/image/gen_plate.py` (`gemini-nano-banana-3` or `gpt-image-2.6-sunburst` with official refs), while code handles razor-sharp typography, logos, live shaders, and deterministic `render(t)` animation. Vector props and rigged 2D mascots follow a strict Bezier/Catmull-Rom + 3-value shading + `0.90-1.15x` limb-length floor (`drawing-and-rigging.md`).
 3. **Compaction-Proof Series Contracts (`house_lint.py`):** Encodes brand palette hues, text-node density limits, banned `raw_svg` checks, and automatic side-by-side canonical anchor boards in a 25-line `CONTRACT.json` checked by script rather than memory.
 4. **Windows Headless Chrome Lockout Fix (`chrome_launch.cjs` + `chrome_profile.py` + `browser_launch_audit.py`):** On Windows, launching installed Chrome or Edge on a brand-new temporary profile triggers a blank-password check (`LogonUser`) that increments `BadPasswordAttempts`; 10 launches in 10 minutes lock the signed-in account. These twin Node/Python launchers lease clean profile slots seeded with the cached `Local State` answer so parallel QA workers cost zero sign-in attempts.
@@ -23,7 +25,7 @@ This repo captures the process gates and executable scripts that fixed both prob
                  ▼                                                       ▼
        skills/studio/ (Assets & Video)                       skills/web-design/ (Pages)
    - tiers-and-media.md (shared spine)                  - Step 2 Visitor-Job Content Gate
-   - drawing-and-rigging.md (SVG craft)                 - showpiece.md (Tier 3 competition)
+   - drawing-and-rigging.md (SVG craft)                 - showpiece.md (Tier 3 direction)
    - stills.md / video.md / qa-and-composition.md       - tools/web/slop_check.cjs
                  │                                                       │
                  └───────────────────────────┬───────────────────────────┘
