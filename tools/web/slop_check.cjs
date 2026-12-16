@@ -1289,7 +1289,14 @@ function compare(args) {
   const looks = (r) => [r.fp.ground, r.fp.displayClass, r.fp.hero].join(" / ");
   const distinct = (fn) => new Set(rows.map(fn)).size;
   L.push("", "Distinct full fingerprints: " + distinct(key) + " of " + rows.length + ".");
-  L.push("Distinct skeletons: " + distinct((r) => r.fp.skeleton) + " of " + rows.length + ". Distinct looks on the three axes of SKILL.md section 5 (ground / display class / hero posture): " + distinct(looks) + " of " + rows.length + ".");
+  L.push("Distinct skeletons: " + distinct((r) => r.fp.skeleton) + " of " + rows.length + ". Distinct looks (ground / display class / hero posture): " + distinct(looks) + " of " + rows.length + ".");
+  for (const r of rows) {
+    const sections = r.j.details?.desktop?.sections;
+    const height = r.j.sizes?.[0]?.height;
+    if (sections?.length === 1 && height > 0 && sections[0].height >= 2 * height) {
+      L.push("", "**Limited coverage for " + mdEsc(r.name) + ".** One detected section spans at least two screens. Compare the rendered opening, middle and end before interpreting layout similarity.");
+    }
+  }
   const groups = new Map(); for (const r of rows) { const k = r.fp.skeleton; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r.name); }
   for (const [k, n] of groups) if (n.length > 1) L.push("- Same skeleton: " + n.join(", ") + " (`" + k + "`)");
   const lk = new Map(); for (const r of rows) { const k = looks(r); if (!lk.has(k)) lk.set(k, []); lk.get(k).push(r.name); }

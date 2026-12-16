@@ -24,6 +24,7 @@ import os
 import pathlib
 import sys
 import time
+import tempfile
 import urllib.error
 import urllib.request
 from typing import Any
@@ -130,11 +131,84 @@ def validate_out(out_str: str, overwrite: bool) -> pathlib.Path:
     return out_path
 
 
-def run_nb3(args: argparse.Namespace) -> dict[str, Any]:
+def final_images(data: dict[str, Any]) -> list[tuple[int, int, dict[str, Any]]]:
+    """Keep response order and provenance. Never treat a preview as final."""
+    images = []
+    for ci, candidate in enumerate(data.get("candidates", []), 1):
+        for pi, part in enumerate(candidate.get("content", {}).get("parts", []), 1):
+            if part.get("thought"):
+                continue
+            inline = part.get("inlineData")
+            if inline is None:
+                continue
+            mime = inline.get("mimeType", "").lower().split(";")[0]
+            if mime and not mime.startswith("image/"):
+                continue
+            if not inline.get("data"):
+                raise ValueError(f"Empty image at candidate {ci}, part {pi}")
+            images.append((ci, pi, inline))
+    return images
+
+
+def save_finals(data, path, expected, args):
     from PIL import Image
 
+    images = final_images(data)
+    if len(images) != expected:
+        raise ValueError(
+            f"Expected {expected} final image(s), received {len(images)}. "
+            "For multiple results use --expect-images N and a new directory as --out."
+        )
+    records = []
+    # Validate the complete set in a sibling directory before exposing any output.
+    with tempfile.TemporaryDirectory(dir=path.parent, prefix=".plates-") as tmp:
+        bundle = pathlib.Path(tmp) / "output"
+        bundle.mkdir()
+        for index, (candidate, part, inline) in enumerate(images, 1):
+            target = bundle / f"{index:03d}.png"
+            raw = base64.b64decode(inline["data"], validate=True)
+            with Image.open(io.BytesIO(raw), formats=("PNG", "JPEG", "WEBP")) as im:
+                if getattr(im, "is_animated", False):
+                    raise ValueError(f"Expected a still image at candidate {candidate}, part {part}")
+                im.load()
+                if im.mode == "CMYK":
+                    im = im.convert("RGB")
+                alpha = "A" in im.getbands() or "transparency" in im.info
+                im.save(target, format="PNG")
+                records.append({"file": target.name, "candidate": candidate, "part": part,
+                                "width": im.width, "height": im.height, "alpha": alpha})
+        if expected == 1:
+            if args.logo:
+                composite_logo(target, pathlib.Path(args.logo).resolve(), args.logo_pos,
+                               args.logo_size_pct, args.logo_opacity)
+            if args.overwrite:
+                target.replace(path)
+            elif os.name == "nt":
+                # Windows rename is exclusive, including in restricted sandboxes.
+                target.rename(path)
+            else:
+                # Same filesystem, exclusive creation even if a competing writer won.
+                os.link(target, path)
+        else:
+            (bundle / "manifest.json").write_text(
+                json.dumps({"images": records}, indent=2) + "\n", encoding="utf-8"
+            )
+            if path.exists():
+                raise FileExistsError(path)
+            bundle.rename(path)
+    return records
+
+
+def run_nb3(args: argparse.Namespace) -> dict[str, Any]:
+    expected = getattr(args, "expect_images", 1)
+    if expected < 1:
+        raise ValueError("--expect-images must be positive")
+    if expected > 1 and (args.logo or args.overwrite):
+        raise ValueError("Multiple images require a new directory without --logo or --overwrite")
     prompt = load_prompt(args)
     out_path = validate_out(args.out, args.overwrite)
+    if expected == 1 and out_path.is_dir():
+        raise IsADirectoryError(out_path)
     refs = [pathlib.Path(r).resolve() for r in (args.refs or [])]
     for rp in refs:
         if not rp.is_file():
@@ -177,32 +251,20 @@ def run_nb3(args: argparse.Namespace) -> dict[str, Any]:
         body = e.read().decode("utf-8", errors="replace")[:500]
         raise RuntimeError(f"Gemini API HTTP {e.code}: {body}") from e
 
-    img_bytes = None
-    for cand in data.get("candidates", []):
-        for part in cand.get("content", {}).get("parts", []):
-            inline = part.get("inlineData")
-            if inline and inline.get("data"):
-                img_bytes = base64.b64decode(inline["data"])
-                break
-        if img_bytes:
-            break
-    if not img_bytes:
-        raise RuntimeError(f"No image returned by {model}: {json.dumps(data)[:400]}")
-
-    im = Image.open(io.BytesIO(img_bytes))
-    im.save(out_path, format="PNG")
-    if args.logo:
-        composite_logo(out_path, pathlib.Path(args.logo).resolve(), args.logo_pos, args.logo_size_pct, args.logo_opacity)
-    w, h = im.size
+    records = save_finals(data, out_path, expected, args)
+    if expected == 1:
+        dimensions = {"size": f"{records[0]['width']}x{records[0]['height']}"}
+    else:
+        dimensions = {"manifest": str(out_path / "manifest.json"), "images": records}
     return {
         "ok": True,
         "engine": "nb3",
         "model": model,
-        "size": f"{w}x{h}",
+        **dimensions,
         "aspect": args.aspect,
         "res": args.res,
         "refs": [str(r) for r in refs],
-        "est_usd": NB3_EST_USD.get(args.res, 0.05),
+        "est_usd": round(expected * NB3_EST_USD.get(args.res, 0.05), 4),
         "elapsed_s": round(time.monotonic() - t0, 2),
         "out": str(out_path),
     }
@@ -288,7 +350,7 @@ def add_common_args(sp: argparse.ArgumentParser) -> None:
     sp.add_argument("--prompt", help="Prompt string")
     sp.add_argument("--prompt-file", help="UTF-8 prompt text file")
     sp.add_argument("--refs", nargs="*", default=[], help="Optional reference image paths")
-    sp.add_argument("--out", required=True, help="Output PNG path (required, no default)")
+    sp.add_argument("--out", required=True, help="PNG file, or new directory for nb3 --expect-images greater than 1")
     sp.add_argument("--overwrite", action="store_true", help="Allow overwriting an existing --out file")
     sp.add_argument("--model", help="Optional explicit model override")
     sp.add_argument("--dpapi-key-file", default=None, help="Optional Windows DPAPI encrypted key file")
@@ -304,6 +366,9 @@ def main() -> int:
 
     p_nb3 = sub.add_parser("nb3", help="Generate or surgically edit with Google gemini-nano-banana-3 (default)")
     add_common_args(p_nb3)
+    p_nb3.add_argument("--expect-images", type=int, default=1,
+                       help="Require exactly N final images. For N > 1, --out is a new directory. "
+                            "Validates the response without requesting extra generations.")
     p_nb3.add_argument("--aspect", default="16:9", help="Aspect ratio (e.g. 16:9, 1:1, 9:16, 4:3)")
     p_nb3.add_argument("--res", default="2K", choices=["1K", "2K", "4K"], help="Resolution tier (default: 2K)")
 

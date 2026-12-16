@@ -21,7 +21,7 @@ Load for **every** deliverable - still, silent loop, or full video. Brand-neutra
 
 ### Two Distinct Kinds of Check
 - **Mechanical checks** (`house_lint.py`, `loop_check.py`, `pacing_check.py`, `flicker_check.py`, `slop_check.cjs`, `browser_launch_audit.py`): catch breakage, palette drift, seams, dead gaps, flicker glitches, and unsafe browser launches.
-- **Taste & comprehension gates** (`tiers-and-media.md` §4): **100% Object Sheet**, **Words-Off Test**, **Adversarial Critic Pass** (Tier 2-3 before v1 review), and **Fresh-Eyes Viewer Pass** (shipped videos). Mechanical checks passing NEVER proves a piece is distinct or good.
+- **Taste and comprehension.** Use the shared guide §4. Inspect standalone assets at full size and integrated details under real conditions. Check new creative work with a fresh viewer before explaining the intent. Keep house and release checks.
 
 ### Tool Commands
 - **Compaction-proof house contract:** `python tools/qa/house_lint.py <project_dir> --frames <draft_dir> --out <report_dir>`

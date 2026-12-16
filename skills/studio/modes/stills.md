@@ -8,7 +8,7 @@ Load alongside `modes/qa-and-composition.md`, `references/tiers-and-media.md`, a
 
 1. **Step 0 - Declare Tier + Media Split (`references/tiers-and-media.md`).**
    - **Tier 1 (Calibrated Series / Quick):** existing series (partnership banner, release cover, inline chart/table) -> keep the series kit, **no look draw**.
-   - **Tier 2 (Signature - default for anything new):** write the 1-line visual concept + Media Split first, anchor to a real reference or `look_draw.py`, pull 1-2 real techniques/shaders (`paper-shaders`, `three.js`, or crafted vector), and show **2-3 rough direction frames side by side** before polishing.
+   - **Tier 2.** Start with the material. Use a reference or draw if the look is open. Compare at the intended reading size and crop when choosing a treatment. A specified change goes straight to its in-context check.
    - **Tier 3.** Use the shared guide §3 to explore open questions. Compare the studies at delivery size.
 
 2. **Route Each Layer to the Right Engine (Never Code Illustrated Scenes in SVG).**
@@ -23,9 +23,9 @@ Load alongside `modes/qa-and-composition.md`, `references/tiers-and-media.md`, a
    - Parameterise every variable (`SLUG`, `PARTNER`, title, logo, accent, data), then **calibrate by overlay**: refill the template with one published example's own text/logos, lay it over the original, and fix discrepancies until they match cleanly.
 
 4. **Pre-Reveal Gates & Checks.**
-   - **Tier 2-3 before full polish:** **100% Object Sheet** (inspect every custom/generated object solo at full size) + **1 Adversarial Critic pass** (`tiers-and-media.md` §4).
+   - **New Tier 2 or 3 draft.** Apply shared §4 once. Inspect reusable assets alone at full size and judge integrated detail in place. Verify the claim a viewer takes from the picture.
    - **Series / Ship gate:**
-     - `python tools/qa/house_lint.py <project_dir> --out <report_dir>` when a `CONTRACT.json` exists (palette-hue compliance, text density, side-by-side canonical anchor board).
+     - `python tools/qa/house_lint.py <project_dir> --png <draft.png> --out <report_dir>` when a `CONTRACT.json` exists (palette-hue compliance, text density, side-by-side canonical anchor board).
      - Composition rules 1-8 (`modes/qa-and-composition.md`) judged at **100% resolution** at the smallest delivered size.
      - Logos pulled verbatim from brand masters (zero AI warping on official marks).
    - **Silent loops additionally require:**

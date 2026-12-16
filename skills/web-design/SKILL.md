@@ -9,9 +9,13 @@ One entry point for web pages and sites. Third-party design skills live read-onl
 
 ---
 
-## Step 0 - Declare the Craft Tier FIRST (Shared Protocol With `studio`)
+## Step 0 — Choose the craft tier and decision scope
 
-Read [`../studio/references/tiers-and-media.md`](../studio/references/tiers-and-media.md) and state the **Tier** before any layout or look draw. **Anything new without a named tier defaults to Tier 2 (Signature).**
+Read [the shared guide](../studio/references/tiers-and-media.md). Default to Tier 2 for new creative work. Explicitly simple requests use Tier 1.
+
+**Before dispatch**, apply the shared guide §3. Execute settled work directly. For one open choice, vary only that choice. On an open flagship, protect an independent interpretation before supplying new layout, tokens or recipes. Keep the actual constraints. For a settled build, hand over the selected treatment and specific changes. Use the available authorized workflow. A single maker can implement directly.
+
+If a scene doubles as navigation, coordinate the visual and interactive layers under §2 of that guide.
 
 - **Tier 1.** For calibrated or quick tasks, use the known system directly.
 - **Tier 2.** For new work by default, develop a subject idea and select the medium deliberately.
@@ -23,26 +27,26 @@ Read [`../studio/references/tiers-and-media.md`](../studio/references/tiers-and-
 
 1. Preserve existing identity decisions. When the brief is open allow a concept to form before consulting the look library.
 2. Work with real material. Test subject fit through the whole experience. Verify facts, claims and attribution.
-3. **Content-Architecture Gate before full build (Step 2).** Write a 1-page Visitor-Job Section Plan first (each section's 1-sentence job, proof-to-claim ownership, no duplicate timelines, external video links checked via YouTube `oembed` rather than HTTP 200 alone).
-4. **Tokens before code.** Declare colours, typography, spacing, and radii once (`DESIGN.md` + `:root`).
+3. Before full production, map each section to a visitor need and verified evidence. Check ownership, repeated content and external video embeds (use oEmbed where available). Preserve existing plans on scoped edits.
+4. Use existing identity tokens from the start. Define new tokens in `DESIGN.md` and `:root` after selecting a direction, before production code. A study can carry local provisional styles.
 5. **Show the real medium first.** Review a live rough page in a browser (with `?motion=1` for motion review in panes that force reduced motion) before polishing.
 6. Choose pacing and interactions by their purpose. Functional checks set a floor.
-7. **Measure the generic look separately from faults:** Run `node tools/web/slop_check.cjs --dir <site_dir> --out <report_dir>` to inspect 16+ dated AI visual tells (`T1-T16`), 17 pack tells (`P1-P17`, including `P16` shape-assembled SVG illustrations), and 14 copy tells (`C1-C14`), plus `compare` across candidate builds.
+7. After a concept exists use `node tools/web/slop_check.cjs --dir <site_dir> --out <report_dir>` for diagnostic evidence. Compare rendered experiences directly. A distinct fingerprint alone proves little.
 8. **Windows browser launch rule (strict):** Never launch installed Chrome/Edge on a blank profile (`tools/qa/chrome_launch.cjs` / `tools/qa/chrome_profile.py`).
-9. **Build to be changed & director/builder split:** Modular parts, `STATE.md` + `RULES.md` apart from history, cheapest-rung edits, never overwrite `-vN`. Retire builders after 2 tasks or ~300K tokens.
+9. Keep modular parts, current decisions in `STATE.md` and project constraints in `RULES.md` for ongoing work. Preserve numbered versions and make the smallest effective change.
 
 ---
 
 ## 2. Production Order (Every Site)
 
-1. **Step 0 - Brief & Tier:** Confirm page job, audience, real content/facts, identity, and **Tier** (default **Tier 2 Signature** for new pages; **Tier 3 Showpiece** for portfolios/launches/flagships).
-2. **Step 2 - Visitor-Job Structure & Copy:** Write a 1-page section plan (each section's 1-sentence job, whose result each metric is, live link/oEmbed verification) + real copy before layout.
+1. Confirm the job, audience, constraints, tier and open decisions. For routine or settled changes go straight to the change and applicable checks. Keep the production checks for a settled full build.
+2. Gather real copy, rights and verified evidence. Keep the order open during exploration. Confirm the section plan for a full build after direction selection.
 3. **Step 3 - Concept & Look:**
-   - **Tier 3 (Showpiece):** follow **`references/showpiece.md`** (replaces Step 3 & Step 5).
+   - **Open flagship.** Use [showpiece](references/showpiece.md) with the shared guide §3. Apply the draft check below once.
    - **Existing identity:** keep identity tokens.
    - **Tier 1** goes straight to the requested change. For open Tier 2 looks, compare rough studies. For an open interaction, test that behavior instead.
-4. **Step 4 - Tokens:** Write `DESIGN.md` + `:root`.
-5. **Draft.** Inspect a real passage including later material on desktop and mobile. Include a fresh critic on Tier 2 and Tier 3.
+4. **Step 4 - Production tokens:** Write `DESIGN.md` + `:root`.
+5. **Draft review.** For new creative work test a substantive passage including later material where applicable. Use the shared guide §4 once. Inspect actual desktop and mobile views. Run applicable mechanical checks on the implementation.
 6. **Step 6 - Sections One at a Time:** Real copy + `studio` assets (`gen_plate.py` / loops / 3D; plainly labelled frames only until real assets arrive). Design desktop (`1440x900`), tablet (`820x1180`), and phone (`390x844`) intentionally.
 7. **Step 7 - Ship Checks & Deliver:** Run ship checks + fresh-eyes pass once at approval/publish. Self-host fonts at ship (zero CDN dependency).
 

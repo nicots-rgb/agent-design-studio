@@ -12,9 +12,10 @@ A visitor should discover something particular about this subject and still be a
 
 Use the shared direction process in the studio tiers guide §3. For an open portfolio or launch, use the following checks.
 
-- Give independent builders the content, rights, audience and explicit decisions. Leave structure, first action, scale and artistic premise open wherever the brief allows. Separate an approved information requirement from a suggested arrangement. Let a native approach form before looking up effects. Use the library to solve a particular craft problem.
-- Build a real route from arrival through a substantial piece of evidence to a later beat. Test entry halfway down, going back, moving quickly, touch, keyboard and reduced motion. A prototype can sample content if the brief allows it. Real controls must work.
-- Inspect the opening, a transition, middle and ending at desktop and phone widths. Record a representative sequence per direction when motion matters. Compare what the visitor actually experiences at the same point across drafts. If only the surface changes, reopen the shared assumption.
+- Use §3 of the shared guide at dispatch. Real rights, approved constraints and audience needs travel with the brief. Let an independent maker choose the first impression and route before directing the production design.
+- Prototype the risky part with real content at desktop and phone sizes. When timing matters record the passage into a later consequence. A still composition can carry the entire idea.
+- **Try it cold.** First view the actual artifact without the pitch. Ask what stands out and what a visitor would try. Then test the task. Check meaningful intermediate states during gestures, a rapid skip, reverse, direct entry, exit and return where applicable. Verify real hit targets on touch and keyboard, including overlays and after resizing. Test reduced motion. For a quiet page, read a full passage with the actual words and hierarchy.
+- **Compare after individual review.** Put comparable passages side by side. A shared claim is expected. Look for differences in what draws attention, how it unfolds and how the evidence is encountered. For an open premise, revisit interchangeable versions. For an isolated treatment test, keep everything else fixed. Treat automated style reports as diagnostic. When a long page registers as a single hero, record incomplete coverage and compare the actual views.
 - Present the working routes side by side with direct links and a concrete tradeoff for each. Note the user's stated reason, scope and open questions in the feedback record. Keep earlier rounds intact.
 
 ## 3. From the Picked Demo to the Full Site
@@ -35,4 +36,4 @@ Use the shared direction process in the studio tiers guide §3. For an open port
 - Small timid object floating in an empty viewport - fill the composition with confidence.
 - Materials that read as the wrong material (give builders the visual intent, never rigid micro-dimensions).
 - First drag or click wiping out the strongest view of the piece.
-- Reusable building blocks: combine proven GPU fragment shaders (`paper-shaders`: `halftone-dots`, `halftone-cmyk`, `dithering`, `image-dithering`, `fluted-glass`, `liquid-metal`, `grain-gradient`, `paper-texture`, `god-rays`, `water`) with pinned `three.js` and `GSAP` rather than inventing every effect from zero.
+- Use proven components for a specific purpose. Keep a new technique with its limits when it solves a recurring need.

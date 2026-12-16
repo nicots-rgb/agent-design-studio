@@ -66,6 +66,20 @@ The first command checks the declarations and reports `CONTRACT_ONLY`. The secon
 
 Read `house-lint-report.json` for the current result. Missing evidence, including a single anchor, gives `INCOMPLETE` (exit 2). A rule violation gives `FAIL` (exit 1). For a first episode with no approved anchors, add `--first-episode`. If only the anchors are missing, the draft stays `INCOMPLETE` with exit 0 so you can review it manually.
 
+## Briefing a maker
+
+Start with the decision that is still open. A correction to an approved asset can go straight to the fix. To compare a single choice, hold the other variables steady. For a flagship with an open premise, let an independent interpretation form before prescribing layout and effects. Review real content in its intended medium. Compare the options after evaluating each on its own. The web comparison report warns when one detected section spans several screens.
+
+## Saving image results
+
+The default `nb3` command saves one final PNG. If more images arrive, the command reports a count mismatch instead of silently choosing one. To accept a specific set, choose an unused output directory and supply the expected count.
+
+```sh
+python tools/image/gen_plate.py nb3 --prompt-file brief.txt --expect-images 3 --out studies-v1
+```
+
+This validates a single response. It does not request extra generations or guarantee layer separation. The directory contains numbered PNGs and `manifest.json` with response order, candidate and part numbers, dimensions and alpha-channel presence. Alternatives from different candidates may be unrelated. Check alignment and transparency before compositing. Multi-image mode refuses `--logo`, `--overwrite` and existing targets. A failed validation may still incur provider charges.
+
 ## Running Offline Tests
 
 ```bash

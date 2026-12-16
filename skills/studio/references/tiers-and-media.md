@@ -1,12 +1,12 @@
 # Shared Craft Tiers, Media Split & Pre-Build Gates (`studio` + `web-design`)
 
-Single canonical protocol governing **both** `studio` and `web-design`. Read and declare **Step 0** before opening a look library, writing markup, or rendering a single pixel.
+Shared production and review guidance for both skills. Resolve the scope of the current request before assigning work.
 
 ---
 
-## Step 0 - Declare the Craft Tier FIRST (Mandatory)
+## Step 0 — Choose finish and freedom separately
 
-Pick the tier at the top of every brief and state it in one line. **Default rule:** anything **new** with no tier named starts at **Tier 2 (Signature)**. Never silently drop a new creative brief to Tier 1.
+Use Tier 1 for explicitly simple or calibrated work, Tier 2 by default for new creative work and Tier 3 for exceptional finish. Record the tier and what is settled or open in the brief. A small edit inherits its surrounding quality. Use §3 before dispatch and §4 when reviewing.
 
 | Tier | When to Use | Restraint vs. Ambition | Mandatory Gates (Cannot Skip) |
 |---|---|---|---|
@@ -16,9 +16,13 @@ Pick the tier at the top of every brief and state it in one line. **Default rule
 
 ---
 
-## Section 2 - Mandatory Media Split (Never Code What Should Be Generated)
+## Section 2 — Choose the production media
 
-Before sketching layout, list every visual element in the piece and assign its exact production medium. **Crude inline SVG polygons, capsule figures, or CSS-cropped PNG stand-ins are banned across all three tiers.**
+Choose the medium by what must stay controllable. During exploration a choice can be provisional. At production assign each layer and its handoff. Preserve original branding, crisp words and real evidence. Avoid crude stand-ins.
+
+**When a scene is also an interface**, Studio owns image quality and Web owns behavior. Agree on a single geometry or projection for the artwork, hit regions, highlights and reflections. Use procedural Canvas or WebGL for responsive geometry and light, a generated plate for stable detail, and live text or controls where useful. A mixed scene can use all three. Test the largest close-up, occlusion and the return. Separate ambient time from user-controlled progress. Film exports still use deterministic time.
+
+**Image output.** For a generated still use an available image tool with the needed references, edits and rights. With `gen_plate.py nb3`, the default expects one final image. For several, pass `--expect-images 3 --out new-folder` with the desired count and a new directory. This validates the response and saves PNGs plus an ordered manifest. It cannot force the provider to return layers. Before relying on separation, check alpha, registration, edge halos, exposed background and recomposition at the intended travel and crop.
 
 | Visual Element | Canonical Engine | How to Run / Start |
 |---|---|---|
@@ -31,32 +35,45 @@ Before sketching layout, list every visual element in the piece and assign its e
 
 ---
 
-## Section 3 — Directing open work across media
+## Section 3 — When a creative decision is open
 
-**Decide what is open independently of craft tier.** A prescribed high-production shot can have a settled concept. A small experiment can question the whole interaction. For a fixed task, execute it directly with the appropriate house, medium and QA checks. If one element is open, explore that element. Reserve a competition for a genuine choice of directions.
+**At dispatch, identify who owns the next decision.** The tier sets the finish. The brief determines how much is open. Apply this distinction before the production instructions in either skill.
 
-1. Give builders verified facts, actual material, audience, desired outcome, constraints and explicit approvals. Separate what people need to find from a proposed order, widget or metaphor. Leave every unsettled design decision available. For an open flagship, use independent builders with a clean brief where available. Protect at least one interpretation from other pitches, recipe names, earlier treatments and example aesthetics until it has an idea. A second can start from reference study or a material experiment. Let them disagree about what matters.
-2. When stuck, draw a perspective, operation, scale or constraint from plausible options. You can reverse an assumption or change whose experience leads. Discard unproductive draws. If the look itself is open, the existing seeded look draw is useful. Keep the seed and pick with the brief, use a distinct recorded exploration slug for another draw and keep playback deterministic. A short list of predefined effects can silently preselect every answer.
-3. Inspect reference sequences through their endings. Identify the job each choice did and how it could change here. Pull specific craft examples and recipes once the problem is clear. One approach may start with the material itself. Explain any fixed brand or content constraints to every builder.
-4. Show genuinely different playable studies together. Test the most difficult moment, its lead-in and a later payoff. For stills compare at actual reading size. For edits compare the cut with sound and for motion examine the change in meaning over time. If the underlying encounter repeats, count it as one direction and reopen the decision that was common to all.
-5. Have a fresh critic describe what they noticed, understood, could do and would remember before hearing the pitch. Compare the set for repetition afterward. Keep craft faults, task success and taste separate. Let the person commissioning the work choose. An earlier winner is evidence scoped to that decision.
+- **Settled.** Implement the request directly, even on a flagship. Preserve its system and test the change where it lives. Skip exploration.
+- **One open question.** Hold the rest constant. Compare just the uncertain part if there is a real choice. A headline test keeps the crop, a light test keeps the subject, a timing test plays the cut.
+- **Open premise.** When the premise is open and alternatives are requested or the work is flagship, give at least one maker a chance to interpret the subject before the director supplies a solution. A single modest commission can start with one idea. Respect the requested number of outputs.
 
-**Feedback record.** Attach the observation to its artifact and context. Capture the stated reason, any inference marked as such, the exact scope of approval and what remains open. Pass only explicit constraints as requirements to the next builder. A compliment alone never locks a component. A rejected implementation alone never bans its category.
+### Brief for independent exploration
+
+> Here is the audience, desired outcome, actual material, required facts and credits, rights, delivery constraints and what is already approved. You decide what to emphasize and how. Show the smallest piece that lets someone experience your idea with real content. Include a later consequence if the idea unfolds over time.
+
+Send this before proposed section maps, new design tokens, effect recipes, examples of previous winners or lists of stylistic tells. Keep genuine brand requirements, exclusions, accessibility and platform constraints from the start. If one is missing, use a labelled assumption where safe. Give implementation assignments the chosen direction and concrete constraints. Separate builders implementing one director's plans count as one creative source. Use independent sessions only when available and authorized. When working solo, describe the alternatives as your own.
+
+Another interpretation can start with a reference, an unfamiliar material, a different audience perspective or a reversed assumption. Study references through their endings. Use a look draw for an open look, keep the seed and exploration slug, and record the pick. Recipes are available whenever a maker has a reason to use them. If studies converge, change one starting assumption in the weaker study before investing in full builds.
+
+### Develop a selected idea
+
+Test the relationship most likely to break. In a sequence, join an opening to one substantive example and a second, different beat. In a still, try the hardest real copy or crop at delivery size. If repeated embellishments miss a quality, explore it where it belongs most naturally, then carry back only what helped. Preserve a useful comparison point. Scale up once the premise carries the material.
+
+**Examples across scopes.** Fix a contrast problem in a lavish production by changing and testing just the affected states. Compare two crops of the same photo for a custom cover. For an open film about precision, one maker might start with rhythm and another with an observed detail. Play the cut through the moment precision matters. A silent poster can establish the same quality through spacing alone.
+
+**Feedback record.** Keep the artifact, the stated reason, what was approved and what stays open. Mark inferences separately. A compliment alone never locks a component. A rejected execution alone never bans a category.
 
 ---
 
-## Section 4 - Pre-Reveal Quality Gates (Distinct From Mechanical QA)
+## Section 4 — Judge the work in its medium
 
-Mechanical checkers (`house_lint.py`, `slop_check.cjs`, `pacing_check.py`, `flicker_check.py`) catch broken layout, drift, and determinism bugs. They **cannot** judge taste or explanation. Run these three human-level gates before showing Pass 1:
+**Inspect each piece on its own first.** Look at composition, hierarchy, detail, rhythm and finish at actual use size. Would the intended audience want to stay with it? Novelty earns no automatic credit. Inspect reusable props, cutouts, characters and identity assets separately at 100% when their integrity matters. Judge embedded details in context. Retain required house checks.
 
-1. **100% Object Sheet Gate (Tier 1 custom props, all Tier 2-3 pieces):** render every newly created or generated object/character alone at 100% scale on a neutral sheet before placing it in a full scene or film. If any object looks like clip art, a raw polygon, or weaker than official brand assets, regenerate (`nb3`/`sunburst`) or redraw (`drawing-and-rigging.md`) before proceeding.
-2. **Comprehension in the medium.** Hide labels when testing explanatory pictures. Keep words for typography and test reading order. Listen to the cut for footage. Skip object sheets where no custom objects are made.
-3. **Adversarial Critic Pass (Tier 2 & Tier 3 before review of v1):** hand an isolated agent (zero build history, zero code) only the 1-line brief, the full-size stills/motion strip (plus canonical house anchors if a series), and ask it to ruthlessly attack four things:
-   - **Differentiation:** does this look like out-of-the-box AI output or a generic template? Name the exact tell.
-   - **Craft floor:** is any single prop, icon, portrait, or transition below finished studio quality?
-   - **Clarity & honesty:** does every picture carry meaning without reading fine print, and does every number/claim belong to the right owner?
-   - **Media fit:** was anything hand-coded in SVG that should have been generated (`nb3`/`sunburst`) or built with a real shader/3D pass?
-   Fix the top 2-3 real defects found, then show as a labelled draft (never spiral into >1 unattended polish round).
+**For new Tier 2 or 3 creative drafts, get one fresh read before presentation.** For scoped edits, check the changed behavior and affected states directly. Keep established series review cadence. Give a fresh reviewer the artifact and neutral access instructions first, withholding the interpretation, intended takeaway and interaction path. If working alone, label the self-review. Ask:
+
+> What did you notice first? What do you think happened, who did what, and what made you infer it? What stayed with you? Where relevant, what would you try next? Try it.
+
+Then reveal the job and compare the answer with it. For explanatory imagery try hiding labels. For typography keep the words. For motion play the passage, listen when sound matters, and inspect transitions. For interactive work observe the attempt before demonstrating the control. Protect attribution, preserve source identity and label reconstructions. Flag when an impressive image implies the wrong author or result.
+
+**Only compare a set when alternatives were requested or developed.** A shared message is fine. Compare the experience at corresponding moments. If you could swap the treatments without changing anything important, reopen the common assumption unless that was the deliberate control. A palette study may differ only in color.
+
+**Act on the evidence.** If the intended action or meaning is missed, test a change at the point of failure. If the premise itself failed, revisit it before polishing. Resolve a disagreement with an observable example or user judgment. Keep craft defects, communication and personal preference separate. Limit unattended refinement to one focused pass before showing a labelled draft. Technical checks remain required at their applicable stages and cannot establish taste.
 
 ---
 
