@@ -33,6 +33,7 @@ Read [the shared guide](references/tiers-and-media.md). Record finish, open deci
 |---|---|
 | **Still, banner, cover, card, chart, table, poster, thumbnail, or silent loop** | `modes/stills.md` + `modes/qa-and-composition.md` |
 | **Motion video** (explainer, UI tutorial, promo, character animation) | `modes/video.md` + `modes/qa-and-composition.md` |
+| **Repair or extend an existing shot** | [Shot repair](modes/video.md#3-repairing-a-finished-shot) + `modes/qa-and-composition.md`. For optional motion guides see §4 of video mode. |
 | **Modelled 3D / Blender / heavy CUDA** | Route to GPU host (`Blender Cycles OptiX`) + `modes/qa-and-composition.md` |
 | **Web page or site** | Hand to `web-design` (`skills/web-design/SKILL.md`). Studio makes the visual assets on it. |
 

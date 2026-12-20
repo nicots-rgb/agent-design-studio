@@ -35,6 +35,10 @@ This repo captures the process gates and executable scripts that fixed both prob
      pacing_check.py | flicker_check.py | slop_check.cjs | chrome_launch/profile
 ```
 
+## Editing a finished shot
+
+For a local correction, [Studio’s shot repair guide](skills/studio/modes/video.md#3-repairing-a-finished-shot) walks through tracking a surface, protecting other details and checking an edit with FFmpeg and frame strips. It also describes using a rough animation and a matching still as optional references for generated footage. Tracking and generation depend on your own tools.
+
 ## Custom Tools Included (`tools/`)
 
 | Script | Language | What It Does |
